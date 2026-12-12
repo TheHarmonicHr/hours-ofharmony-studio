@@ -72,7 +72,7 @@ html {
   transition: color 0.2s;
 }
 .logo svg {
-  height: 26px; /* width follows automatically from the viewBox */
+  height: 22px; /* width follows automatically from the viewBox */
   width: auto;
 }
 .logo:hover {
