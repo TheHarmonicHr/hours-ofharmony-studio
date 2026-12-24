@@ -41,13 +41,11 @@
     <a href="index.html#work" class="back">Back to work</a>
     <h1>Àṣẹ</h1>
     <p class="case-tagline">Memories held by sound, touch, and presence.</p>
-    <p class="sample">Placeholder facts, images, and section text. Swap in your own.</p>
-
     <dl class="facts">
-      <div><dt>Role</dt><dd>Your role</dd></div>
-      <div><dt>Year</dt><dd>Year</dd></div>
-      <div><dt>Medium</dt><dd>Medium</dd></div>
-      <div><dt>Tools</dt><dd>Tools used</dd></div>
+      <div><dt>Role</dt><dd>Lead Design Researcher &amp; Interaction Technologist</dd></div>
+      <div><dt>Year</dt><dd>2026, prototype 1</dd></div>
+      <div><dt>Methods</dt><dd>Mixed methods, oral history, autoethnography, research through design</dd></div>
+      <div><dt>Tools</dt><dd>Physical computing, Raspberry Pi, Python, Claude API, Fusion 360, Blender, Figma, GarageBand, soldering</dd></div>
     </dl>
 
     <!-- Embedded Vimeo video. The wrapper sizes it; the CSS makes it fill the frame -->
@@ -70,44 +68,170 @@
     <section class="case-section">
       <h2>outcome</h2>
       <div>
-        <p>What you made, how people responded to it, and where it was shown.</p>
+        <p class="case-highlight">I translated 13 oral history interviews into a zero-cloud hardware and software prototype where physical presence replaces passwords.</p>
+        <p>Exhibited at the <a href="https://ixd.smc.edu/events/graduate-show-2026" class="text-link">Santa Monica College Interaction Design Graduate Show 2026</a>.</p>
+        <p><a href="https://ase-sanctuary.space/" class="text-link">Visit the Àṣẹ project site</a></p>
       </div>
     </section>
 
     <section class="case-section">
-      <h2>context</h2>
+      <h2>research</h2>
       <div>
-        <p>What prompted the project, who it&rsquo;s for, and what was missing in the ways families keep memories today.</p>
+        <ul class="method-list">
+          <li><strong>Mixed-methods foundational research.</strong> A broad survey (n=28) mapped baseline attitudes toward digital storage, alongside in-depth, semi-structured interviews (n=13) that uncovered the emotional and structural realities of family archiving.</li>
+          <li><strong>Phenomenological and oral history inquiry.</strong> My interviews focused on lived, embodied, and sensory experiences, like the cast iron skillet, wind chimes, and Sunday church, rather than task-based software workflows.</li>
+          <li><strong>Archival and autoethnographic research.</strong> I wove primary historical sources, including <cite>Dealings with the Dead</cite>, and my own genealogical research into the system&rsquo;s design requirements.</li>
+          <li><strong>Research through design.</strong> Three concepts, The Oral Map, The Ancestral Vessel, and The Ancestral OS, served as speculative artifacts to materialize and test a thesis about data sovereignty and local AI.</li>
+        </ul>
       </div>
     </section>
+
+    <!-- Research matrix. Swap the placeholder for your image:
+         <a href="assets/ase-matrix.png"><img class="diagram" src="assets/ase-matrix.png" alt="Describe the matrix"></a>
+         The link lets visitors open it full size to read the details. -->
+    <figure class="case-figure">
+      <div class="thumb diagram-placeholder">research matrix</div>
+      <figcaption class="caption">Research synthesis matrix. Click to view full size.</figcaption>
+    </figure>
 
     <section class="case-section">
-      <h2>process</h2>
+      <h2>physical computing</h2>
       <div>
-        <p>How you approached it: research, conversations, sketches, prototypes, and the decisions that shaped the final piece.</p>
-        <p>One or two moments where something didn&rsquo;t work, and what you changed.</p>
+        <p><strong>Prototype 1</strong> is built on a local Raspberry Pi 4 inside a custom wood-PLA 3D-printed vessel. It translates &ldquo;presence is the password&rdquo; into a physical circuit, and I custom soldered the bead caps so the hardware fits the vessel&rsquo;s aesthetic.</p>
+        <ol class="steps">
+          <li><strong>Heirloom authentication.</strong> A PN532 NFC reader detects a tagged physical heirloom placed on the vessel, unlocking the local audio partition without passwords or cloud calls.</li>
+          <li><strong>Embodied playback.</strong> An MPR121 capacitive touch sensor connected to copper tape pads inside the vessel detects when both hands rest on it, triggering local audio playback. Lifting your hands breaks the circuit and pauses the story.</li>
+          <li><strong>Ambient state feedback.</strong> A 24-LED NeoPixel ring, driven through a 74AHCT125 level shifter, communicates system states through warm amber light: idle breathing, an activation surge, and an exhale. No screen needed.</li>
+        </ol>
       </div>
     </section>
 
-    <div class="case-images">
-      <figure style="margin:0">
-        <div class="thumb">process image</div>
-        <figcaption class="caption">A short caption about this image.</figcaption>
+    <!-- System architecture diagram, same setup as the matrix -->
+    <figure class="case-figure">
+      <div class="thumb diagram-placeholder">system architecture diagram</div>
+      <figcaption class="caption">Prototype 1 system architecture: NFC, touch, audio, and light, all running locally on the Raspberry Pi. Click to view full size.</figcaption>
+    </figure>
+
+    <!-- The vessel: one large photo and two smaller ones.
+         For photos use: <img class="thumb" src="assets/ase-vessel-1.jpg" alt="..."> -->
+    <div class="gallery">
+      <figure class="big">
+        <div class="thumb">vessel photo</div>
       </figure>
-      <figure style="margin:0">
-        <div class="thumb">process image</div>
-        <figcaption class="caption">A short caption about this image.</figcaption>
+      <figure>
+        <div class="thumb">vessel detail</div>
+      </figure>
+      <figure>
+        <div class="thumb">bead caps</div>
       </figure>
     </div>
+    <p class="caption">Prototype 1: the wood-PLA vessel and its custom-soldered bead caps.</p>
 
-    <p class="case-quote">The labor of remembering through voice, hand, and presence.</p>
+    <!-- Process photos in a side-scrolling strip: swipe, scroll sideways,
+         or use the buttons. Add as many figures as you like. -->
+    <div class="strip-wrap">
+      <div class="strip" id="processStrip" tabindex="0" aria-label="Process photos">
+        <figure>
+          <div class="thumb">process photo</div>
+          <figcaption class="caption">A short caption about this photo.</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb">process photo</div>
+          <figcaption class="caption">A short caption about this photo.</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb">process photo</div>
+          <figcaption class="caption">A short caption about this photo.</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb">process photo</div>
+          <figcaption class="caption">A short caption about this photo.</figcaption>
+        </figure>
+        <figure>
+          <div class="thumb">process photo</div>
+          <figcaption class="caption">A short caption about this photo.</figcaption>
+        </figure>
+      </div>
+      <div class="strip-nav">
+        <button type="button" data-dir="-1">Previous</button>
+        <button type="button" data-dir="1">Next</button>
+      </div>
+    </div>
 
     <section class="case-section">
-      <h2>reflection</h2>
+      <h2>rethinking the smart speaker</h2>
       <div>
-        <p>What you learned, and what you&rsquo;d explore next.</p>
+        <p>Smart speakers like Alexa are built for convenience across many everyday tasks. Àṣẹ asks a different question: what could home technology look like if it were designed around family memory and knowledge instead?</p>
+        <div class="compare">
+          <div class="c-head"></div>
+          <div class="c-head">Smart speaker</div>
+          <div class="c-head">Àṣẹ</div>
+          <div class="c-label">Where memories live</div>
+          <div class="c-alexa" data-l="Smart speaker">Usually in the cloud, tied to an account</div>
+          <div class="c-ase" data-l="Àṣẹ">On the device, in the home</div>
+          <div class="c-label">How it begins</div>
+          <div class="c-alexa" data-l="Smart speaker">A wake word</div>
+          <div class="c-ase" data-l="Àṣẹ">An heirloom placed on the vessel</div>
+          <div class="c-label">Main interaction</div>
+          <div class="c-alexa" data-l="Smart speaker">Voice commands</div>
+          <div class="c-ase" data-l="Àṣẹ">Touch and presence, with voice as an option</div>
+          <div class="c-label">Whose voice you hear</div>
+          <div class="c-alexa" data-l="Smart speaker">A general-purpose assistant</div>
+          <div class="c-ase" data-l="Àṣẹ">Family recordings, and a voice designed for remembering</div>
+          <div class="c-label">Designed for</div>
+          <div class="c-alexa" data-l="Smart speaker">Everyday tasks across the home</div>
+          <div class="c-ase" data-l="Àṣẹ">Remembering together, and keeping family knowledge at its core: recipes, interests, projects</div>
+        </div>
+        <p class="compare-close">Both can speak. The difference is what each is designed to hold.</p>
       </div>
     </section>
+
+    <section class="case-section">
+      <h2>extension: voice ai design</h2>
+      <div>
+        <p>As an extension of Àṣẹ, I explored voice AI design: what a synthetic voice could sound like if it were made to carry family memory rather than complete tasks.</p>
+        <p>What you designed, how it relates to the vessel, and what you learned about voice, tone, and trust.</p>
+      </div>
+    </section>
+
+    <!-- Optional image for the voice AI work -->
+    <figure class="case-figure">
+      <div class="thumb diagram-placeholder">voice ai design image</div>
+      <figcaption class="caption">A short caption about the voice AI exploration.</figcaption>
+    </figure>
+
+    <p class="case-quote">Presence is the password.</p>
+
+    <section class="case-section">
+      <h2>areas of opportunity</h2>
+      <div>
+        <p>Prototype 1 proved the idea. The next round would make it easier to live with.</p>
+        <ul class="method-list">
+          <li><strong>Fitting into everyday technology.</strong> How the system could become more unified with the devices and tools families already use, without giving up its local, zero-cloud approach.</li>
+          <li><strong>Attaching a memory to an heirloom.</strong> What assigning an audio recording to an object should look like, and how families could do it themselves, more simply than recording sessions I run with each family member.</li>
+          <li><strong>Cleaner circuitry.</strong> The conductive copper tape and the distance between components caused bugs and audio interference. The next prototype would tighten the wiring and layout to reduce that noise.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>capstone presentation</h2>
+      <div>
+        <p>The full story behind Àṣẹ, from research to prototype, as presented at the Interaction Design Graduate Show 2026.</p>
+      </div>
+    </section>
+
+    <!-- Capstone presentation, from the graduate show's YouTube video.
+         If the video covers the whole class, set START to the second your
+         presentation begins (for example, 12 minutes 30 seconds = 750). -->
+    <figure class="case-figure">
+      <div class="case-hero video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/vT4_M0YOtNg?rel=0&amp;start=START"
+                title="Àṣẹ capstone presentation"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen loading="lazy"></iframe>
+      </div>
+    </figure>
 
     <a href="#" class="next">
       <span>next project</span>
@@ -115,5 +239,18 @@
     </a>
   </main>
 
+  <script>
+    // Process photo strip: each button scrolls by one photo
+    {
+      const strip = document.getElementById('processStrip');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.strip-nav button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = strip.querySelector('figure').offsetWidth + 24;
+          strip.scrollBy({ left: step * Number(btn.dataset.dir), behavior: calm ? 'auto' : 'smooth' });
+        });
+      });
+    }
+  </script>
 </body>
 </html>
