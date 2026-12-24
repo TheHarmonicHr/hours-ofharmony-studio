@@ -1,10 +1,11 @@
 :root {
+  --bg: #F7F9F5; /* white sage background: change it here and the whole site follows */
   --word-y: 0.42; /* where "harmony" sits, as a fraction of screen height */
 }
 body {
   margin: 0;
   padding: 0;
-  background-color: #F1F4EE; /* Sage white background */
+  background-color: var(--bg);
   overflow-x: clip; /* page scrolls down, never sideways */
   font-family: "Exo 2", system-ui, sans-serif;
   color: #1F4D2B;
@@ -35,7 +36,7 @@ html {
   color: inherit;
   text-decoration: none;
   font-size: 1.25rem;
-  opacity: 0.6;
+  opacity: 0.8;
   padding: 0.5rem;
 }
 .scroll-cue:hover { opacity: 1; color: #D96C1E; }
@@ -107,7 +108,7 @@ html {
 }
 .resume-btn:hover {
   background-color: #1F4D2B;
-  color: #F1F4EE;
+  color: var(--bg);
 }
 a:focus-visible {
   outline: 2px solid #1F4D2B;
@@ -131,7 +132,7 @@ a:focus-visible {
 .intro-note {
   display: block;
   margin-top: 0.25rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 /* --- WORK --- */
@@ -165,7 +166,7 @@ a:focus-visible {
   margin: 0 0 1.5rem;
   font-weight: 500;
   font-size: 1rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .thumb {
   display: grid;
@@ -197,12 +198,12 @@ a:focus-visible {
   margin: 0;
   max-width: 52ch;
   line-height: 1.5;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .project .meta {
   margin-top: 0.5rem;
   font-size: 0.85rem;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 /* On phones: logo + resume on top, links on their own row */
@@ -241,13 +242,13 @@ a:focus-visible {
   max-width: 34rem;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.5;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .lab h2 {
   margin: 0 0 0.5rem;
   font-weight: 500;
   font-size: 1rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 /* One experiment per row: details, words, small image */
@@ -268,7 +269,7 @@ a:focus-visible {
   grid-area: meta;
   font-size: 0.85rem;
   line-height: 1.5;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .entry h3 {
   margin: 0 0 0.35rem;
@@ -280,7 +281,7 @@ a:focus-visible {
   margin: 0;
   max-width: 44ch;
   line-height: 1.5;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .entry-text { grid-area: text; }
 .entry .thumb {
@@ -293,7 +294,7 @@ a:focus-visible {
 .sample {
   margin: 0 0 2rem;
   font-size: 0.8rem;
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 /* Tablets and narrow windows: year and tools move above the title,
@@ -328,18 +329,28 @@ a:focus-visible {
   padding: calc(9rem + env(safe-area-inset-top, 0px)) max(24px, 8vw) clamp(5rem, 12vw, 9rem);
 }
 .about h1 {
-  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  grid-area: head;
+  text-wrap: balance; /* breaks as "Hi there! / I'm Harmony." instead of after "I'm" */
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 600;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   line-height: 1.05;
 }
 .about-main {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  /* Heading and story on the left, portrait on the right,
+     with the top of the portrait lined up with the heading */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas:
+    "head  portrait"
+    "story portrait";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(3rem, 8vw, 7rem);
   align-items: start;
 }
+.about-story { grid-area: story; }
 .portrait {
+  grid-area: portrait;
   aspect-ratio: 4 / 5;
   border-radius: 10px;
   object-fit: cover;
@@ -362,23 +373,26 @@ a:focus-visible {
 /* Small facts below the story: tools, background, links */
 .about-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   margin-top: clamp(3.5rem, 8vw, 6rem);
   padding-top: 2rem;
   border-top: 1px solid rgba(31, 77, 43, 0.15);
 }
 .about-facts h2 {
-  margin: 0 0 0.75rem;
-  font-weight: 500;
-  font-size: 1rem;
-  opacity: 0.7;
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
 }
 .about-facts ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  line-height: 1.8;
+}
+.about-facts li {
+  margin-bottom: 0.6rem; /* space between items, so wrapped lines stay grouped */
+  line-height: 1.45;
 }
 .about-facts a {
   color: inherit;
@@ -397,6 +411,97 @@ a:focus-visible {
   height: 18px;
 }
 
+/* Resume: jump links, then one section per heading, read by scrolling */
+.resume {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+}
+.resume-title {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+}
+.resume-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+.resume-nav a {
+  color: inherit;
+  padding: 0.5rem 0; /* easier to tap */
+  text-underline-offset: 4px;
+  opacity: 0.8;
+}
+.resume-nav a:hover { color: #D96C1E; opacity: 1; }
+
+/* Each section: label on the left, entries on the right */
+.cv-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.cv-section h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
+}
+/* One entry: a thin rail on the left with a darker accent beside the
+   organization and role, then bullet points */
+.cv-entry {
+  position: relative;
+  padding: 0 0 2rem 1.5rem;
+  border-left: 2px solid rgba(31, 77, 43, 0.15);
+}
+.cv-entry:last-child { padding-bottom: 0.25rem; }
+/* The darker accent: a border on the heading block, so it grows with long titles */
+.cv-head {
+  margin-left: calc(-1.5rem - 2px);
+  padding-left: 1.5rem;
+  border-left: 2px solid #1F4D2B;
+}
+.cv-meta {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.cv-role {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.3;
+}
+.cv-points {
+  margin: 0.85rem 0 0;
+  padding-left: 1.1rem;
+  max-width: 40rem;
+}
+.cv-points li {
+  margin-bottom: 0.5rem;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+.cv-points li:last-child { margin-bottom: 0; }
+.cv-link {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+}
+.about .about-facts { margin-top: clamp(4rem, 9vw, 6rem); }
+
+/* Narrow windows: labels above the entries */
+@media (max-width: 900px) {
+  .cv-section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+/* Phones: the year sits above each entry */
+@media (max-width: 640px) {
+  /* The nav is two rows on phones, so jump links stop a little lower */
+  html { scroll-padding-top: 150px; }
+}
+
 /* Narrow windows: facts in two columns */
 @media (max-width: 900px) {
   .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -405,7 +510,13 @@ a:focus-visible {
 /* Phones: portrait above the story, facts stacked */
 @media (max-width: 640px) {
   .about { padding-top: calc(11rem + env(safe-area-inset-top, 0px)); }
-  .about-main { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: heading, then portrait, then story */
+  .about-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "portrait" "story";
+    row-gap: 1.5rem;
+  }
+  .about h1 { margin-bottom: 0; }
   .portrait { max-width: 18rem; }
   .about-facts { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 }
@@ -423,7 +534,7 @@ a:focus-visible {
   margin-bottom: 1.5rem;
   color: inherit;
   font-size: 0.9rem;
-  opacity: 0.7;
+  opacity: 0.8;
   text-underline-offset: 3px;
 }
 .back:hover { opacity: 1; color: #D96C1E; }
@@ -453,7 +564,7 @@ a:focus-visible {
 }
 .facts dt {
   font-size: 0.85rem;
-  opacity: 0.6;
+  opacity: 0.8;
   margin-bottom: 0.25rem;
 }
 .facts dd {
@@ -492,7 +603,7 @@ img.case-hero { display: block; }
   margin: 0;
   font-weight: 500;
   font-size: 1rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .case-section p {
   margin: 0 0 1.1rem;
@@ -563,10 +674,10 @@ cite { font-style: italic; }
   border-top: 0;
   padding-top: 0;
   font-size: 0.85rem;
-  opacity: 0.6;
+  opacity: 0.8;
 }
-.compare .c-label { font-size: 0.9rem; opacity: 0.7; }
-.compare .c-alexa { opacity: 0.6; }
+.compare .c-label { font-size: 0.9rem; opacity: 0.8; }
+.compare .c-alexa { opacity: 0.8; }
 .compare .c-ase { font-weight: 600; }
 .case-section .compare-close { font-weight: 500; opacity: 1; }
 
@@ -577,7 +688,7 @@ cite { font-style: italic; }
   .compare > div { border-top: 0; padding: 0.15rem 0; }
   .compare .c-label { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(31, 77, 43, 0.15); }
   .compare .c-alexa::before,
-  .compare .c-ase::before { content: attr(data-l) ": "; font-weight: 400; opacity: 0.7; }
+  .compare .c-ase::before { content: attr(data-l) ": "; font-weight: 400; opacity: 0.8; }
 }
 
 /* Full-width figures: research matrix, system diagram */
@@ -636,7 +747,7 @@ img.thumb { display: block; width: 100%; object-fit: cover; }
   font: 500 0.9rem "Exo 2", system-ui, sans-serif;
   cursor: pointer;
 }
-.strip-nav button:hover { background: #1F4D2B; color: #F1F4EE; }
+.strip-nav button:hover { background: #1F4D2B; color: var(--bg); }
 
 /* Two images side by side (used if you add a pair) */
 .case-images {
@@ -650,7 +761,7 @@ img.thumb { display: block; width: 100%; object-fit: cover; }
   margin: 0.6rem 0 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 /* A line from the project, given room to breathe */
@@ -676,7 +787,7 @@ img.thumb { display: block; width: 100%; object-fit: cover; }
 .next span {
   display: block;
   font-size: 0.9rem;
-  opacity: 0.6;
+  opacity: 0.8;
   margin-bottom: 0.4rem;
 }
 .next strong {
@@ -707,3 +818,57 @@ img.thumb { display: block; width: 100%; object-fit: cover; }
   .facts > div:first-child,
   .facts > div:last-child { grid-column: 1 / -1; }
 }
+
+/* =========================================================
+   FOOTER (every page)
+   ========================================================= */
+.site-footer {
+  /* A deep green band, the same green as the type, with sage text */
+  background: #1F4D2B;
+  color: var(--bg);
+  padding: clamp(4rem, 9vw, 7rem) max(24px, 8vw) calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+.footer-quote {
+  margin: 0 0 1.5rem;
+}
+.footer-quote p {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.25;
+}
+.footer-quote cite {
+  font-style: normal;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.footer-cta {
+  margin: 0 0 clamp(3rem, 7vw, 5rem);
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+  opacity: 0.9;
+}
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.footer-cta a { font-weight: 600; }
+/* A lighter orange, so the hover color stays readable on green */
+.site-footer a:hover { color: #F4B27A; }
+.site-footer a:focus-visible { outline-color: var(--bg); }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap; /* stacks on narrow screens */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.footer-links a { padding: 0.4rem 0; } /* easier to tap */
