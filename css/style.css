@@ -220,3 +220,192 @@ a:focus-visible {
   .projects { grid-template-columns: minmax(0, 1fr); } /* phones: one column */
   .featured .thumb { aspect-ratio: 4 / 3; }
 }
+
+
+/* =========================================================
+   LAB PAGE
+   Looser than the work section: a simple list of
+   experiments. No project pages needed.
+   ========================================================= */
+.lab {
+  padding: calc(9rem + env(safe-area-inset-top, 0px)) max(24px, 8vw) clamp(5rem, 12vw, 9rem);
+}
+.lab h1 {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+.lab-intro {
+  margin: 0 0 clamp(3rem, 7vw, 5rem);
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  opacity: 0.75;
+}
+.lab h2 {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+/* One experiment per row: details, words, small image */
+.entry {
+  display: grid;
+  /* Named areas make it easy to rearrange the row on smaller screens */
+  grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 14rem);
+  grid-template-areas: "meta text thumb";
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+  color: inherit;
+  text-decoration: none;
+}
+.entry:last-child { border-bottom: 1px solid rgba(31, 77, 43, 0.15); }
+.entry-meta {
+  grid-area: meta;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+.entry h3 {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: color 0.2s;
+}
+.entry p {
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+.entry-text { grid-area: text; }
+.entry .thumb {
+  grid-area: thumb;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+.entry:hover h3 { color: #D96C1E; }
+
+.sample {
+  margin: 0 0 2rem;
+  font-size: 0.8rem;
+  opacity: 0.55;
+}
+
+/* Tablets and narrow windows: year and tools move above the title,
+   image stays on the right */
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+    grid-template-areas:
+      "meta thumb"
+      "text thumb";
+    grid-template-rows: auto 1fr; /* keeps year and title close together */
+    gap: 0.4rem 1.25rem;
+  }
+}
+
+/* Phones: a compact list with a small square image */
+@media (max-width: 640px) {
+  .lab { padding-top: calc(11rem + env(safe-area-inset-top, 0px)); }
+  .entry {
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    padding: 1.25rem 0;
+  }
+  .entry .thumb { aspect-ratio: 1 / 1; font-size: 0.7rem; }
+  .entry h3 { font-size: 1.05rem; }
+}
+
+/* =========================================================
+   ABOUT PAGE
+   Portrait beside the story on wide screens, stacked on phones.
+   ========================================================= */
+.about {
+  padding: calc(9rem + env(safe-area-inset-top, 0px)) max(24px, 8vw) clamp(5rem, 12vw, 9rem);
+}
+.about h1 {
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+.about-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.portrait {
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  object-fit: cover;
+  width: 100%;
+}
+.about-story .about-lead { /* two classes, so it wins over .about-story p */
+  margin: 0 0 1.5rem;
+  opacity: 1;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.35;
+}
+.about-story p {
+  margin: 0 0 1.1rem;
+  max-width: 40rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* Small facts below the story: tools, background, links */
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+}
+.about-facts h2 {
+  margin: 0 0 0.75rem;
+  font-weight: 500;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+.about-facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.8;
+}
+.about-facts a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.about-facts a:hover { color: #D96C1E; }
+
+/* Links with a small icon in front, like LinkedIn */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Narrow windows: facts in two columns */
+@media (max-width: 900px) {
+  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: portrait above the story, facts stacked */
+@media (max-width: 640px) {
+  .about { padding-top: calc(11rem + env(safe-area-inset-top, 0px)); }
+  .about-main { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 18rem; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
