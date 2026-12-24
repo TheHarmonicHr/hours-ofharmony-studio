@@ -472,13 +472,13 @@ img.case-hero { display: block; }
   border: 0;
 }
 .case-hero {
-  /* Full width plus both page margins, pulled back by the negative margin */
-  width: calc(100% + 2 * max(24px, 8vw));
-  margin-inline: calc(-1 * max(24px, 8vw));
+  /* Sits inside the page margins, lined up with the text */
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #DDE5D7; /* shows while the video loads */
-  border-radius: 0;
+  border-radius: 10px;
+  overflow: hidden; /* rounds the corners of the video player too */
 }
 
 /* Each section: label on the left, writing on the right */
