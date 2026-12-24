@@ -461,7 +461,7 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-/* Full-bleed image, edge to edge like the featured project */
+/* Project video or image, inside the page margins */
 video.case-hero,
 img.case-hero { display: block; }
 /* An embedded YouTube or Vimeo player fills the hero frame */
@@ -501,7 +501,144 @@ img.case-hero { display: block; }
   opacity: 0.85;
 }
 
-/* Two process images side by side */
+/* The key result, a little larger than body text */
+.case-section .case-highlight {
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.45;
+  opacity: 1;
+}
+.text-link {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.text-link:hover { color: #D96C1E; }
+
+/* Research methods and how-it-works steps */
+.method-list,
+.steps {
+  margin: 0;
+  padding: 0;
+  max-width: 40rem;
+  list-style: none;
+}
+.method-list li,
+.steps li {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+  line-height: 1.6;
+}
+.method-list li:first-child { border-top: 0; padding-top: 0; }
+.method-list strong,
+.steps strong { font-weight: 600; }
+/* The steps happen in order, so they're numbered */
+.steps { counter-reset: step; margin-top: 1.5rem; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2rem; /* room for the number */
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: #D96C1E;
+}
+cite { font-style: italic; }
+
+/* Alexa vs Àṣẹ comparison: a row per question */
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+  max-width: 44rem;
+  margin: 1.5rem 0;
+}
+.compare > div {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+  line-height: 1.45;
+}
+.compare .c-head {
+  border-top: 0;
+  padding-top: 0;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+.compare .c-label { font-size: 0.9rem; opacity: 0.7; }
+.compare .c-alexa { opacity: 0.6; }
+.compare .c-ase { font-weight: 600; }
+.case-section .compare-close { font-weight: 500; opacity: 1; }
+
+/* Phones: each question becomes a small block, with Alexa and Àṣẹ labeled */
+@media (max-width: 640px) {
+  .compare { grid-template-columns: minmax(0, 1fr); }
+  .compare .c-head { display: none; }
+  .compare > div { border-top: 0; padding: 0.15rem 0; }
+  .compare .c-label { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(31, 77, 43, 0.15); }
+  .compare .c-alexa::before,
+  .compare .c-ase::before { content: attr(data-l) ": "; font-weight: 400; opacity: 0.7; }
+}
+
+/* Full-width figures: research matrix, system diagram */
+.case-figure { margin: clamp(2.5rem, 6vw, 4rem) 0 0; }
+.diagram-placeholder { aspect-ratio: 16 / 9; }
+/* Real diagrams show whole, never cropped, at their own shape */
+img.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+}
+figure { margin: 0; }
+img.thumb { display: block; width: 100%; object-fit: cover; }
+
+/* Vessel gallery: one large photo, two smaller ones stacked beside it */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+.gallery .thumb { aspect-ratio: 4 / 3; height: 100%; }
+.gallery .big { grid-row: span 2; }
+.gallery .big .thumb { aspect-ratio: auto; }
+
+/* Process photos: a strip that scrolls sideways, one photo at a time */
+.strip-wrap { margin-top: clamp(3rem, 7vw, 5rem); }
+.strip {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+}
+.strip figure {
+  flex: 0 0 min(70%, 28rem); /* a bit of the next photo peeks in */
+  scroll-snap-align: start;
+}
+.strip .thumb { aspect-ratio: 4 / 3; }
+.strip:focus-visible { outline: 2px solid #1F4D2B; outline-offset: 6px; }
+.strip-nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.strip-nav button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: #1F4D2B;
+  font: 500 0.9rem "Exo 2", system-ui, sans-serif;
+  cursor: pointer;
+}
+.strip-nav button:hover { background: #1F4D2B; color: #F1F4EE; }
+
+/* Two images side by side (used if you add a pair) */
 .case-images {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -512,6 +649,7 @@ img.case-hero { display: block; }
 .caption {
   margin: 0.6rem 0 0;
   font-size: 0.85rem;
+  line-height: 1.45;
   opacity: 0.6;
 }
 
@@ -558,4 +696,14 @@ img.case-hero { display: block; }
 @media (max-width: 640px) {
   .case { padding-top: calc(11rem + env(safe-area-inset-top, 0px)); }
   .case-images { grid-template-columns: minmax(0, 1fr); }
+  .strip figure { flex-basis: 85%; }
+  /* Vessel gallery: big photo on top, the two smaller ones side by side */
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .gallery .big { grid-column: 1 / -1; grid-row: auto; }
+  .gallery .big .thumb { aspect-ratio: 4 / 3; }
+  .gallery .thumb { aspect-ratio: 1 / 1; }
+  /* Facts: long items get the full width */
+  .facts { gap: 1.25rem 1rem; }
+  .facts > div:first-child,
+  .facts > div:last-child { grid-column: 1 / -1; }
 }
