@@ -409,3 +409,153 @@ a:focus-visible {
   .portrait { max-width: 18rem; }
   .about-facts { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 }
+
+/* =========================================================
+   PROJECT PAGE (case study)
+   Title and facts, a full-bleed image, then sections with a
+   small label on the left and the writing on the right.
+   ========================================================= */
+.case {
+  padding: calc(9rem + env(safe-area-inset-top, 0px)) max(24px, 8vw) clamp(5rem, 12vw, 9rem);
+}
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: inherit;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  text-underline-offset: 3px;
+}
+.back:hover { opacity: 1; color: #D96C1E; }
+.case h1 {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+.case-tagline {
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  max-width: 36rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+/* Role, year, tools, medium in one row */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+  border-bottom: 1px solid rgba(31, 77, 43, 0.15);
+}
+.facts dt {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin-bottom: 0.25rem;
+}
+.facts dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Full-bleed image, edge to edge like the featured project */
+video.case-hero,
+img.case-hero { display: block; }
+/* An embedded YouTube or Vimeo player fills the hero frame */
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.case-hero {
+  /* Full width plus both page margins, pulled back by the negative margin */
+  width: calc(100% + 2 * max(24px, 8vw));
+  margin-inline: calc(-1 * max(24px, 8vw));
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #DDE5D7; /* shows while the video loads */
+  border-radius: 0;
+}
+
+/* Each section: label on the left, writing on the right */
+.case-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+.case-section h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+.case-section p {
+  margin: 0 0 1.1rem;
+  max-width: 40rem;
+  line-height: 1.65;
+  opacity: 0.85;
+}
+
+/* Two process images side by side */
+.case-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.case-images .thumb { aspect-ratio: 4 / 3; }
+.caption {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* A line from the project, given room to breathe */
+.case-quote {
+  margin: clamp(4rem, 9vw, 7rem) auto 0;
+  max-width: 30ch;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  line-height: 1.3;
+}
+
+/* Next project at the bottom */
+.next {
+  display: block;
+  margin-top: clamp(5rem, 11vw, 8rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(31, 77, 43, 0.15);
+  color: inherit;
+  text-decoration: none;
+}
+.next span {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  margin-bottom: 0.4rem;
+}
+.next strong {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  transition: color 0.2s;
+}
+.next:hover strong { color: #D96C1E; }
+
+/* Narrow windows: facts in two columns, labels above the writing */
+@media (max-width: 900px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-section { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}
+
+/* Phones: taller hero image, process images stacked */
+@media (max-width: 640px) {
+  .case { padding-top: calc(11rem + env(safe-area-inset-top, 0px)); }
+  .case-images { grid-template-columns: minmax(0, 1fr); }
+}
